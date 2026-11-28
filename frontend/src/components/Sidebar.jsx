@@ -8,6 +8,7 @@ import {
   Bell,
   FileText,
   LogOut,
+  X,
 } from "lucide-react";
 
 const menuItems = [
@@ -43,26 +44,42 @@ const menuItems = [
   },
 ];
 
-export default function Sidebar({ activePage, setActivePage }) {
+export default function Sidebar({ activePage, setActivePage, isOpen, onClose }) {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     window.location.href = "/";
   };
 
-  return (
-    <aside className="sidebar">
-      {/* Logo */}
-      <div className="sidebar-logo">
-        <div className="logo-icon">
-          <Shield size={25} />
-        </div>
+  const handleSelectPage = (pageId) => {
+    setActivePage(pageId);
+    onClose?.();
+  };
 
-        <div className="logo-text">
-          <h2>CyberShield</h2>
-          <span>Security Management</span>
+  return (
+    <>
+      {isOpen && <div className="sidebar-backdrop" onClick={onClose} />}
+      <aside className={`sidebar ${isOpen ? "open" : ""}`}>
+        {/* Logo */}
+        <div className="sidebar-logo">
+          <div className="logo-icon">
+            <Shield size={25} />
+          </div>
+
+          <div className="logo-text">
+            <h2>CyberShield</h2>
+            <span>Security Management</span>
+          </div>
+
+          <button
+            type="button"
+            className="sidebar-close"
+            onClick={onClose}
+            aria-label="Close navigation menu"
+          >
+            <X size={20} />
+          </button>
         </div>
-      </div>
 
       {/* Navigation */}
       <div className="sidebar-navigation">
@@ -79,7 +96,7 @@ export default function Sidebar({ activePage, setActivePage }) {
                 className={`sidebar-menu-item ${
                   activePage === item.id ? "active" : ""
                 }`}
-                onClick={() => setActivePage(item.id)}
+                onClick={() => handleSelectPage(item.id)}
               >
                 <Icon size={20} />
 
@@ -112,5 +129,6 @@ export default function Sidebar({ activePage, setActivePage }) {
         </button>
       </div>
     </aside>
+    </>
   );
 }

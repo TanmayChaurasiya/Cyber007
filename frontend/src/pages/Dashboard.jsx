@@ -408,6 +408,7 @@ function ModulePage({ page, threats }) {
 
 export default function Dashboard() {
   const [activePage, setActivePage] = useState("dashboard");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [threats, setThreats] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -465,11 +466,13 @@ export default function Dashboard() {
       <Sidebar
         activePage={activePage}
         setActivePage={setActivePage}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
 
       {/* Main Area */}
       <div className="dashboard-main">
-        <Topbar user={user} />
+        <Topbar user={user} onMenuClick={() => setIsSidebarOpen((prev) => !prev)} />
 
         <main className="dashboard-body">
           {/* Dashboard Loading */}

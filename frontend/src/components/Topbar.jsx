@@ -1,9 +1,14 @@
 import { Search, Bell, UserCircle, Menu } from "lucide-react";
 
-export default function Topbar({ user }) {
+export default function Topbar({ user, onMenuClick }) {
   return (
     <header className="topbar">
-      <button className="mobile-menu">
+      <button
+        type="button"
+        className="mobile-menu"
+        onClick={onMenuClick}
+        aria-label="Toggle navigation menu"
+      >
         <Menu size={22} />
       </button>
 
