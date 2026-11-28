@@ -3,8 +3,16 @@ const express = require("express");
 const router = express.Router();
 
 // AI service URL
-const AI_SERVICE_URL =
-  process.env.AI_SERVICE_URL || "https://cyber007-8yvn.onrender.com/predict";
+const DEFAULT_AI_URL = "https://cyber007-8yvn.onrender.com/predict";
+let AI_SERVICE_URL = process.env.AI_SERVICE_URL || DEFAULT_AI_URL;
+
+// If deployed on Render and env var still points to localhost, use the live AI service
+if (process.env.RENDER && (AI_SERVICE_URL.includes("127.0.0.1") || AI_SERVICE_URL.includes("localhost"))) {
+  AI_SERVICE_URL = DEFAULT_AI_URL;
+}
+if (!AI_SERVICE_URL.endsWith("/predict")) {
+  AI_SERVICE_URL = AI_SERVICE_URL.replace(/\/+$/, "") + "/predict";
+}
 
 // URL phishing detection endpoint
 router.post("/predict", async (req, res) => {
