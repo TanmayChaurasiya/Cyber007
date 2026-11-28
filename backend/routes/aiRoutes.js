@@ -4,7 +4,7 @@ const router = express.Router();
 
 // AI service URL
 const AI_SERVICE_URL =
-  process.env.AI_SERVICE_URL || "http://127.0.0.1:8000/predict";
+  process.env.AI_SERVICE_URL || "https://cyber007-8yvn.onrender.com/predict";
 
 // URL phishing detection endpoint
 router.post("/predict", async (req, res) => {

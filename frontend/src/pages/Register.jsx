@@ -30,7 +30,7 @@ export default function Register() {
 
     try {
       await axios.post(
-  "https://cybershield-backend-bf81.onrender.com/api/auth/register",
+  "https://cyber007-backend.onrender.com/api/auth/register",
   {
     name,
     email,

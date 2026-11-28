@@ -429,7 +429,7 @@ export default function Dashboard() {
         }
 
         const response = await fetch(
-"https://cybershield-backend-bf81.onrender.com/api/threats",
+"https://cyber007-backend.onrender.com/api/threats",
           {
             method: "GET",
             headers: {

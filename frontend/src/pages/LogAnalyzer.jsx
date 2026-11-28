@@ -14,8 +14,7 @@ import {
 
 import "./LogAnalyzer.css";
 
-const LOCAL_AI_API_URL = "http://127.0.0.1:8000/analyze-logs";
-const REMOTE_AI_API_URL = "https://cyber007.onrender.com/analyze-logs";
+const AI_API_URL = "https://cyber007-8yvn.onrender.com/analyze-logs";
 
 function LogAnalyzer() {
   const [fileName, setFileName] = useState("");
@@ -76,38 +75,22 @@ function LogAnalyzer() {
     setApiError("");
 
     try {
-      let data = null;
-      try {
-        const localResponse = await fetch(LOCAL_AI_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ logs: logText }),
-        });
-        if (localResponse.ok) {
-          data = await localResponse.json();
-        }
-      } catch (localErr) {
-        console.warn("Local log analyzer service unreachable, trying cloud endpoint:", localErr);
-      }
+      const response = await fetch(AI_API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          logs: logText,
+        }),
+      });
 
-      if (!data) {
-        const response = await fetch(REMOTE_AI_API_URL, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            logs: logText,
-          }),
-        });
+      const data = await response.json();
 
-        data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(
-            data.detail || "Log analysis failed. Please try again."
-          );
-        }
+      if (!response.ok) {
+        throw new Error(
+          data.detail || "Log analysis failed. Please try again."
+        );
       }
 
       // Convert Python API response into frontend format

@@ -40,46 +40,25 @@ function AIPhishing() {
 
     try {
       // STEP 1: Analyze URL using the ML model
-      let prediction = null;
-      try {
-        // Try local Python AI service first
-        const localAiRes = await fetch("http://127.0.0.1:8000/predict", {
+      const response = await fetch(
+        "https://cyber007-backend.onrender.com/api/ai/predict",
+        {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
           body: JSON.stringify({ url: url.trim() }),
-        });
-
-        if (localAiRes.ok) {
-          prediction = await localAiRes.json();
         }
-      } catch (localErr) {
-        console.warn("Local AI service unreachable, trying cloud endpoint:", localErr);
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "AI analysis failed.");
       }
 
-      if (!prediction) {
-        const response = await fetch(
-          "https://cybershield-backend-bf81.onrender.com/api/ai/predict",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${localStorage.getItem("token")}`,
-            },
-            body: JSON.stringify({ url: url.trim() }),
-          }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok) {
-          throw new Error(data.message || "AI analysis failed.");
-        }
-
-        prediction = data.data || data;
-      }
-
+      const prediction = data.data;
       setResult(prediction);
 
       // STEP 2: If phishing, save threat and create alert
@@ -115,7 +94,7 @@ function AIPhishing() {
           setThreatStatus("saving");
 
           const threatResponse = await fetch(
-            "https://cybershield-backend-bf81.onrender.com/api/threats",
+            "https://cyber007-backend.onrender.com/api/threats",
             {
               method: "POST",
               headers: {
@@ -168,7 +147,7 @@ function AIPhishing() {
           };
 
           const alertResponse = await fetch(
-            "https://cybershield-backend-bf81.onrender.com/api/alerts",
+            "https://cyber007-backend.onrender.com/api/alerts",
             {
               method: "POST",
               headers: {
