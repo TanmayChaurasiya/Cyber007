@@ -320,15 +320,10 @@ input {
 }
 
 .sidebar-logo {
-  width: 43px;
-  height: 43px;
-  border-radius: 12px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: #42a5ff;
-  background: rgba(35, 126, 255, 0.13);
-  border: 1px solid rgba(35, 126, 255, 0.25);
+  gap: 12px;
+  padding: 4px 8px 28px;
 }
 
 .sidebar-brand h2 {

@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import "./App.css";
 
 import Login from "./pages/Login";
 import Register from "./pages/Register";

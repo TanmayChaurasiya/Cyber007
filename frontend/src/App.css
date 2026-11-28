@@ -321,6 +321,7 @@ textarea {
   align-items: center;
   gap: 12px;
   padding: 4px 8px 28px;
+  width: 100%;
 }
 
 .logo-icon {
@@ -1541,6 +1542,7 @@ textarea {
     align-items: center;
     justify-content: center;
     margin-left: auto;
+    flex-shrink: 0;
     background: transparent;
     border: 1px solid #1e2d44;
     border-radius: 8px;
